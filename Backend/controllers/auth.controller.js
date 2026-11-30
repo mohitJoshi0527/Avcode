@@ -1,9 +1,9 @@
-import passport from 'passport';
+import passport, { isIitkEmail } from '../utils/passport.js';
 import bcrypt from 'bcryptjs';
 import User from '../models/User.model.js';
 export const googleLogin = passport.authenticate('google', {
   scope: ['profile', 'email'],
-  hd: 'mnit.ac.in', 
+  hd: 'iitk.ac.in',
   prompt: 'select_account',
 });
 export const googleCallback = (req, res, next) => {
@@ -54,9 +54,8 @@ export const manualSignup = async (req, res) => {
     if (!name || !email || !password) {
       return res.status(400).json({ message: 'All fields are required' });
     }
-    const domain = email.split('@')[1];
-    if (domain !== 'mnit.ac.in') {
-      return res.status(400).json({ message: 'Use your MNIT email address' });
+    if (!isIitkEmail(email)) {
+      return res.status(400).json({ message: 'Use your IITK email address' });
     }
 
     let existingUser = await User.findOne({ email });
@@ -94,6 +93,9 @@ export const manualLogin = async (req, res) => {
     const { email, password } = req.body;
     if (!email || !password) {
       return res.status(400).json({ message: 'Email and password are required' });
+    }
+    if (!isIitkEmail(email)) {
+      return res.status(400).json({ message: 'Use your IITK email address' });
     }
 
     const user = await User.findOne({ email });

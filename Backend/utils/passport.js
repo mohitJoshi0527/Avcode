@@ -5,6 +5,9 @@ import User from '../models/User.model.js';
 const GOOGLE_CLIENT_ID = process.env.GOOGLE_CLIENT_ID;
 const GOOGLE_CLIENT_SECRET = process.env.GOOGLE_CLIENT_SECRET;
 
+export const isIitkEmail = email =>
+  typeof email === 'string' && /^[^\s@]+@iitk\.ac\.in$/i.test(email);
+
 passport.use(
   new GoogleStrategy(
     {
@@ -15,10 +18,8 @@ passport.use(
     async (accessToken, refreshToken, profile, done) => {
       try {
         const email = profile.emails?.[0]?.value || '';
-        const domain = email.split('@')[1];
-
-        if (domain !== 'mnit.ac.in') {
-          return done(null, false, { message: 'Use your MNIT email address' });
+        if (!isIitkEmail(email)) {
+          return done(null, false, { message: 'Use your IITK email address' });
         }
 
         // ✅ Check if user exists
@@ -60,4 +61,4 @@ passport.deserializeUser(async (id, done) => {
     done(err, null);
   }
 });
-export default passport; 
+export default passport;

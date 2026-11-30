@@ -74,8 +74,8 @@ export default function AuthPage() {
   };
 
   const validateEmail = (email: string) => {
-    if (!email.endsWith('@mnit.ac.in')) {
-      toast.error('Only @mnit.ac.in emails are allowed.');
+    if (!/^[^\s@]+@iitk\.ac\.in$/i.test(email)) {
+      toast.error('Only @iitk.ac.in emails are allowed.');
       return false;
     }
     return true;
@@ -144,7 +144,7 @@ export default function AuthPage() {
           <h1 className="text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-purple-600 mb-2">
             Avcode Portal
           </h1>
-          <p className="text-gray-600">Enter your MNIT credentials to continue.</p>
+          <p className="text-gray-600">Enter your IITK credentials to continue.</p>
         </div>
 
         <Card className="backdrop-blur-sm bg-white/80 shadow-2xl border-white/20">
@@ -169,14 +169,14 @@ export default function AuthPage() {
               <TabsContent value="login" className="mt-0 space-y-6">
                 <form onSubmit={handleLogin} className="space-y-4">
                   <div className="space-y-2">
-                    <Label htmlFor="email">MNIT Email Address</Label>
+                    <Label htmlFor="email">IITK Email Address</Label>
                     <div className="relative">
                       <Mail className="absolute left-3 top-3 h-4 w-4 text-gray-400" />
                       <Input
                         id="email"
                         name="email"
                         type="email"
-                        placeholder="202XxxxXXXX@mnit.ac.in"
+                        placeholder="username@iitk.ac.in"
                         required
                         className="pl-9 bg-white/50 border-gray-200 focus:border-indigo-500 transition-colors"
                         value={formData.email}
@@ -248,14 +248,14 @@ export default function AuthPage() {
                     </div>
                   </div>
                   <div className="space-y-2">
-                    <Label htmlFor="signup-email">MNIT Email Address</Label>
+                    <Label htmlFor="signup-email">IITK Email Address</Label>
                     <div className="relative">
                       <Mail className="absolute left-3 top-3 h-4 w-4 text-gray-400" />
                       <Input
                         id="signup-email"
                         name="email"
                         type="email"
-                        placeholder="202XxxxXXXX@mnit.ac.in"
+                        placeholder="username@iitk.ac.in"
                         required
                         className="pl-9 bg-white/50 border-gray-200 focus:border-indigo-500 transition-colors"
                         value={formData.email}
